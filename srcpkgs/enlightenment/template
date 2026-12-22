@@ -1,43 +1,80 @@
 # Template file for 'enlightenment'
 pkgname=enlightenment
-version=0.25.4
-revision=2
+version=0.28.0
+revision=1
 build_style=meson
-configure_args="--sysconfdir=/etc -Dpam=true -Dsystemd=false
- $(vopt_bool wayland wl)"
-hostmakedepends="efl pkg-config gettext $(vopt_if wayland 'xorg-server-xwayland wayland-devel')"
-makedepends="gettext-devel efl-devel pam-devel xkeyboard-config libexif-devel
- $(vopt_if wayland 'libxkbcommon-devel MesaLib-devel wayland-devel')"
-depends="desktop-file-utils hicolor-icon-theme xkeyboard-config
- $(vopt_if wayland xorg-server-xwayland)"
-conf_files="/etc/enlightenment/sysactions.conf"
+configure_args="
+ --sysconfdir=/etc
+ -Dpam=true
+ -Dlibexif=true
+ -Dsystemd=false
+ -Dwl=false
+ -Dxwayland=true
+ -Ddevice-udev=true
+ -Dmount-udisks=true
+ -Dmount-eeze=false
+ -Delput=true
+ -Dinstall-sysactions=true
+ -Dinstall-system=true
+ -Dinstall-enlightenment-menu=true
+ -Dfiles=true
+ -Dnls=true
+"
+hostmakedepends="efl pkg-config gettext"
+makedepends="
+ efl-devel
+ pam-devel
+ libxcrypt-devel
+ libexif-devel
+ eudev-libudev-devel
+ alsa-lib-devel
+ pulseaudio-devel
+ pipewire-devel
+"
+depends="
+ desktop-file-utils
+ hicolor-icon-theme
+ xkeyboard-config
+ enlightenment-wallpapers>=0.28.0
+"
 short_desc="Enlightenment desktop shell"
 maintainer="Orphaned <orphan@voidlinux.org>"
 license="BSD-2-Clause"
-homepage="http://enlightenment.org"
-distfiles="http://download.enlightenment.org/rel/apps/${pkgname}/${pkgname}-${version}.tar.xz"
-checksum=56db5d206b821b9a8831d26e713e410ac70b2255a6f43fcdf7c01eefde23b7a2
+homepage="https://www.enlightenment.org/"
+distfiles="https://download.enlightenment.org/rel/apps/${pkgname}/${pkgname}-${version}.tar.xz"
+checksum=8ab2d8a76c4009d142561f5136048b969796f4a79df8af6018713d1d163a5c6b
 lib32disabled=yes
-build_options="wayland"
-build_options_default="wayland"
+
+# Patch only needed on MIPS architectures.
+skip_patches="mips-name-clash.patch"
 
 post_install() {
-	# Use our native tools to shutdown/suspend.
-	sed -i 's/^action:.*halt.*/action: halt shutdown -h now/g' ${DESTDIR}/etc/${pkgname}/sysactions.conf
-	sed -i 's/^action:.*reboot.*/action: reboot shutdown -r now/g' ${DESTDIR}/etc/${pkgname}/sysactions.conf
-	sed -i 's/^action:.*suspend.*/action: suspend zzz/g' ${DESTDIR}/etc/${pkgname}/sysactions.conf
-	sed -i 's/^action:.*hibernate.*/action: hibernate ZZZ/g' ${DESTDIR}/etc/${pkgname}/sysactions.conf
+    # Use native Void commands for system actions.
+    sed -i 's|^action:.*halt.*|action: halt shutdown -h now|' \
+        ${DESTDIR}/etc/enlightenment/sysactions.conf
+    sed -i 's|^action:.*reboot.*|action: reboot shutdown -r now|' \
+        ${DESTDIR}/etc/enlightenment/sysactions.conf
+    sed -i 's|^action:.*suspend.*|action: suspend zzz|' \
+        ${DESTDIR}/etc/enlightenment/sysactions.conf
+    sed -i 's|^action:.*hibernate.*|action: hibernate ZZZ|' \
+        ${DESTDIR}/etc/enlightenment/sysactions.conf
 
-	vlicense COPYING
-	vinstall ${FILESDIR}/e-applications.menu 644 etc/xdg/menus
-	rm -rf ${DESTDIR}/usr/share/${pkgname}/doc
+    vlicense COPYING
+    rm -rf ${DESTDIR}/usr/share/${pkgname}/doc
 }
 
 enlightenment-devel_package() {
-	depends="efl-devel"
-	short_desc+=" - development files"
-	pkg_install() {
-		vmove usr/include
-		vmove usr/lib/pkgconfig
-	}
+    depends="efl-devel"
+    short_desc+=" - development files"
+    pkg_install() {
+        vmove usr/include/enlightenment/*
+        vmove usr/lib/pkgconfig/*.pc
+    }
+}
+
+enlightenment-wallpapers_package() {
+    short_desc="Default wallpapers for Enlightenment"
+    pkg_install() {
+        vmove usr/share/enlightenment/data/backgrounds
+    }
 }
