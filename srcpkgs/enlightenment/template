@@ -36,6 +36,7 @@ depends="
  hicolor-icon-theme
  xkeyboard-config
  enlightenment-wallpapers>=0.28.0
+ efl>=1.29.0_1
 "
 short_desc="Enlightenment desktop shell"
 maintainer="Orphaned <orphan@voidlinux.org>"
