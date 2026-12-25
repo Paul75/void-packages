@@ -1,0 +1,30 @@
+# Template file for 'entrance'
+pkgname=entrance
+version=3.0.1
+revision=2
+build_style=meson
+configure_args="
+ --bindir=bin
+ --sbindir=bin
+ --libdir=lib
+ --sysconfdir=/etc
+ -Dcachedir=/var/cache
+ -Dlogind=true
+ -Dpam=true
+ -Dnls=true
+ -Dcheck=false
+"
+hostmakedepends="pkg-config efl-devel gettext"
+makedepends="efl-devel libxcb-devel libxcrypt-devel pam-devel elogind-devel"
+depends="efl>=1.29.0_1 xorg-server xauth sessreg runit-void"
+short_desc="Enlightenment display manager"
+maintainer="Paul Borel <paul.borel@gmail.com>"
+license="GPL-3.0-only"
+homepage="https://github.com/wltjr/entrance"
+distfiles="https://github.com/wltjr/entrance/archive/refs/tags/v${version}.tar.gz"
+checksum=9fd02de37f6a7b0f6502189892dc626abc76cb5a2120f40c10b990429cfd0f04
+
+post_install() {
+	vinstall ${FILESDIR}/entrance.pam 644 etc/pam.d entrance
+	vsv entrance
+}
