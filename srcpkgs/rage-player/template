@@ -1,11 +1,11 @@
 # Template file for 'rage-player'
 pkgname=rage-player
 version=0.4.0
-revision=1
+revision=2
 build_style=meson
 hostmakedepends="pkg-config efl-devel"
 makedepends="efl-devel"
-depends="desktop-file-utils"
+depends="desktop-file-utils efl>=1.29.0_1"
 short_desc="Video and Audio player written with Enlightenment Foundation Libraries"
 maintainer="Orphaned <orphan@voidlinux.org>"
 license="BSD-2-Clause"

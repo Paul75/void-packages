@@ -1,0 +1,18 @@
+# Template file for 'entice'
+pkgname=entice
+version=0.1.0
+revision=1
+build_style=meson
+hostmakedepends="pkg-config meson ninja gettext"
+makedepends="efl-devel libexif-devel"
+depends="efl>=1.29.0_1 libexif"
+short_desc="Simple image viewer based on Enlightenment Foundation Libraries"
+maintainer="Orphaned <orphan@voidlinux.org>"
+license="BSD-2-Clause"
+homepage="https://github.com/vtorri/entice"
+distfiles="https://download.enlightenment.org/rel/apps/entice/entice-${version}.tar.xz"
+checksum=01c1bb06952467020dfb80ee315e28ed52eb6f119545c0b119c0888dd1b8139a
+
+post_install() {
+	vlicense LICENSE
+}

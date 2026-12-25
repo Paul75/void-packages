@@ -1,0 +1,19 @@
+# Template file for 'evisum'
+pkgname=evisum
+version=3.0.0
+revision=1
+build_style=meson
+configure_args="-Dprefix=/usr"
+hostmakedepends="pkg-config efl-devel gettext"
+makedepends="efl-devel"
+depends="desktop-file-utils efl>=1.29.0_1"
+short_desc="System monitor and process manager for Enlightenment"
+maintainer="Orphaned <orphan@voidlinux.org>"
+license="BSD-2-Clause"
+homepage="https://www.enlightenment.org/about-evisum"
+distfiles="https://download.enlightenment.org/rel/apps/evisum/evisum-${version}.tar.xz"
+checksum=f08ff1af1abf8cb299f891d3929fe05df486f282eab364cfa96835e905ff46b5
+
+post_install() {
+	vlicense LICENSE
+}
