@@ -1,0 +1,10 @@
+--- a/src/modules/wizard/page_070.c
++++ b/src/modules/wizard/page_070.c
+@@ -24,6 +24,7 @@
+    const char *selected = NULL;
+    const char *search[] =
+    {
++      "Enlightenment-X",
+       "gnome",
+       "Humanity",
+       "Humanity-Dark",

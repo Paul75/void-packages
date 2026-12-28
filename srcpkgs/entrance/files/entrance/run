@@ -1,4 +1,12 @@
 #!/bin/sh
 exec 2>&1
-sv check dbus >/dev/null || exit 1
+
+sv check dbus >/dev/null 2>&1 || exit 1
+
+if [ -r /etc/locale.conf ]; then
+    set -a
+    . /etc/locale.conf
+    set +a
+fi
+
 exec entrance
