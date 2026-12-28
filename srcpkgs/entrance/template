@@ -1,7 +1,7 @@
 # Template file for 'entrance'
 pkgname=entrance
-version=3.0.1
-revision=3
+version=3.0.1+20261218
+revision=1
 build_style=meson
 configure_args="
  --bindir=bin
@@ -21,8 +21,8 @@ short_desc="Enlightenment display manager"
 maintainer="Paul Borel <paul.borel@gmail.com>"
 license="GPL-3.0-only"
 homepage="https://github.com/wltjr/entrance"
-distfiles="https://github.com/wltjr/entrance/archive/refs/tags/v${version}.tar.gz"
-checksum=9fd02de37f6a7b0f6502189892dc626abc76cb5a2120f40c10b990429cfd0f04
+distfiles="https://github.com/wltjr/entrance/archive/be0c9110c33f2b3fd76db3d42cd71058e9fe2b8a.tar.gz"
+checksum=0b21296310792444891cb8f58e0b7cffef2ab0e683a815686a1b7fc08eeabf5b
 
 post_install() {
 	vinstall ${FILESDIR}/entrance.pam 644 etc/pam.d entrance
