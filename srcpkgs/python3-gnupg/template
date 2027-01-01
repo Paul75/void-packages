@@ -1,13 +1,13 @@
 # Template file for 'python3-gnupg'
 pkgname=python3-gnupg
 version=0.5.1
-revision=4
+revision=5
 build_style=python3-pep517
 hostmakedepends="python3-setuptools python3-wheel"
 depends="python3 gnupg"
 checkdepends="${depends} python3-pytest"
 short_desc="Python3 wrapper for GnuPG"
-maintainer="Lon Willett <xgit@lonw.net>"
+maintainer="Orphaned <orphan@voidlinux.org>"
 license="BSD-3-Clause"
 homepage="https://docs.red-dove.com/python-gnupg/"
 changelog="https://github.com/vsajip/python-gnupg#change-log"

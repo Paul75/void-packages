@@ -1,6 +1,6 @@
 # Template file for 'git-credential-oauth'
 pkgname=git-credential-oauth
-version=0.18.0
+version=0.18.2
 revision=1
 build_style=go
 go_import_path=github.com/hickford/git-credential-oauth
@@ -9,4 +9,4 @@ maintainer="SkinChangerDev <git@skinchanger.dev>"
 license="Apache-2.0"
 homepage="https://github.com/hickford/git-credential-oauth"
 distfiles="https://github.com/hickford/git-credential-oauth/archive/refs/tags/v${version}.tar.gz"
-checksum=2acf2c1c9197e179e3068e318da67ec1af26feae63d8661c930963e3a7704ba2
+checksum=84361ecd968fe27eb06c7072416eaac4ece51f423712d06586c6c330b4d3160c
