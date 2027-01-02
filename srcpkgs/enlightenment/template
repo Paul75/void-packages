@@ -1,7 +1,7 @@
 # Template file for 'enlightenment'
 pkgname=enlightenment
-version=0.28.0
-revision=2
+version=0.28.1
+revision=1
 build_style=meson
 configure_args="
  --sysconfdir=/etc
@@ -43,7 +43,7 @@ maintainer="Orphaned <orphan@voidlinux.org>"
 license="BSD-2-Clause"
 homepage="https://www.enlightenment.org/"
 distfiles="https://download.enlightenment.org/rel/apps/${pkgname}/${pkgname}-${version}.tar.xz"
-checksum=8ab2d8a76c4009d142561f5136048b969796f4a79df8af6018713d1d163a5c6b
+checksum=4e1620d389ce4e72740e3917179b6999d2f579497e5f22246a11fd2064364a5f
 lib32disabled=yes
 
 # Patch only needed on MIPS architectures.
