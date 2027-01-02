@@ -1,6 +1,6 @@
 # Template file for 'efl'
 pkgname=efl
-version=1.29.0
+version=1.29.1
 revision=1
 build_style=meson
 configure_args="
@@ -59,7 +59,7 @@ license="LGPL-2.1-only"
 homepage="https://enlightenment.org"
 changelog="https://git.enlightenment.org/core/efl.git/plain/NEWS"
 distfiles="https://download.enlightenment.org/rel/libs/efl/efl-${version}.tar.xz"
-checksum=248bc76141f2b8b006ccba9e0bb2cb46cbcb1be4181a1cf2728187f778853654
+checksum=e0d06d2cea776d44b21b19213f8ceaad2c6947f9aa67046f7838d9d8803c49ab
 make_check=extended # comment to satisfy linter
 
 if [ "$XBPS_CHECK_PKGS" ]; then
